@@ -1,0 +1,35 @@
+name: IDJTVHost
+options:
+  bundleIdPrefix: com.qianyi
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  SWIFT_VERSION: "5.0"
+  TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  IDJTVBox:
+    type: framework
+    platform: iOS
+    sources:
+      - path: IDJTVBox
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.qianyi.idjtvbox
+      GENERATE_INFOPLIST_FILE: YES
+      DEFINES_MODULE: YES
+      BUILD_LIBRARY_FOR_DISTRIBUTION: NO
+      SKIP_INSTALL: YES
+      MACH_O_TYPE: mh_dylib
+  Host:
+    type: application
+    platform: iOS
+    sources:
+      - path: Host
+    dependencies:
+      - target: IDJTVBox
+        embed: true
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.qianyi.idjtvhost
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_UILaunchStoryboardName: ""
+      INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
