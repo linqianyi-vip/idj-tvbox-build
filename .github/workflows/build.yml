@@ -1,0 +1,19 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: xcodebuild -scheme Host -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO -derivedDataPath build
+      - run: |
+          mkdir -p out
+          cp build/Build/Products/Release-iphoneos/IDJTVBox.framework/IDJTVBox out/IDJTVBox.dylib
+          install_name_tool -id @rpath/IDJTVBox.dylib out/IDJTVBox.dylib
+          file out/IDJTVBox.dylib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IDJTVBox
+          path: out/IDJTVBox.dylib
